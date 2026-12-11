@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A birthday love letter.">
+  <!-- CUSTOMIZE: Replace [Her Name] -->
+  <title>A Letter for [Her Name]</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="letter">
+  <!--
+    CUSTOMIZE:
+    - Replace [Her Name] throughout this page.
+    - Edit the letter date, greeting, paragraphs, and signature below.
+    - Keep the class "letter-paragraph" on each paragraph for the reveal animation.
+  -->
+
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html" aria-label="Go to welcome page">
+        <span class="brand-mark" aria-hidden="true">❤</span>
+        <span>For <span data-her-name>[Her Name]</span></span>
+      </a>
+
+      <div class="nav-right">
+        <nav aria-label="Main navigation">
+          <ul class="nav-links">
+            <li><a href="index.html">Welcome</a></li>
+            <li><a href="memories.html">4 Memories</a></li>
+            <li><a href="letter.html" class="active" aria-current="page">Love Letter</a></li>
+            <li><a href="surprise.html">Birthday Surprise</a></li>
+          </ul>
+        </nav>
+
+        <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="Play our song">
+          <span class="music-icon" id="musicIcon" aria-hidden="true">♪</span>
+          <span id="musicLabel">Play Our Song</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">Chapter 2</span>
+        <h1>A Little Letter for You</h1>
+        <p>There's something I've been wanting to say... tap the envelope to open it.</p>
+      </div>
+
+      <div class="letter-scene">
+        <!-- Envelope (click to open) -->
+        <div class="envelope-wrap">
+          <button class="envelope" id="envelope" type="button" aria-expanded="false" aria-controls="letterPanel" aria-label="Open the love letter">
+            <div class="envelope-back"></div>
+            <div class="letter-paper-peek" aria-hidden="true">
+              <div class="peek-lines">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+            <div class="envelope-front"></div>
+            <div class="envelope-flap"></div>
+            <div class="envelope-seal" aria-hidden="true">❤</div>
+          </button>
+          <p class="envelope-hint" id="envelopeHint">Click the envelope to open your letter</p>
+          <div class="center-actions" style="margin-top:1rem;">
+            <button class="btn btn-secondary" id="openLetterBtn" type="button">Open the letter</button>
+          </div>
+        </div>
+
+        <!-- Letter content -->
+        <article class="letter-panel" id="letterPanel" aria-label="Birthday love letter">
+          <!-- CUSTOMIZE: Date -->
+          <p class="letter-date">On your birthday</p>
+
+          <!-- CUSTOMIZE: Greeting -->
+          <p class="letter-greeting">My dearest <span data-her-name>[Her Name]</span>,</p>
+
+          <!-- CUSTOMIZE: Letter paragraphs. You can add/remove paragraphs, but keep the "letter-paragraph" class. -->
+          <p class="letter-paragraph">
+            Happy birthday, my love. Today I just want to remind you how deeply special you are to me.
+            From the little laughs we share to the quiet moments that mean more than words can say,
+            being with you has made my world softer, brighter, and so much more beautiful.
+          </p>
+
+          <p class="letter-paragraph">
+            I love the way you make ordinary days feel memorable. I love your kindness, your smile,
+            the way you care, and all the little things that make you <em>you</em>. You have a way of
+            making my heart feel at home, and I am so grateful for every moment I get to share with you.
+          </p>
+
+          <p class="letter-paragraph">
+            On your birthday, I hope you feel surrounded by love, joy, and everything that makes you
+            happiest. You deserve the sweetest celebrations, the warmest hugs, and dreams that come true
+            one by one. I’ll always be cheering for you, today and in every day that follows.
+          </p>
+
+          <p class="letter-paragraph">
+            Thank you for being my favorite person, my comfort, and my happiest thought.
+            Happy birthday, beautiful. This little page is only a small piece of how much you mean to me.
+          </p>
+
+          <!-- CUSTOMIZE: Signature -->
+          <div class="letter-signoff">
+            Forever yours,
+            <span class="signature">[Your Name]</span>
+          </div>
+        </article>
+
+        <div class="center-actions">
+          <a class="btn btn-primary" href="surprise.html">One Last Surprise &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="page-footer">
+    <p>Made with <span class="footer-heart" aria-hidden="true">❤</span> for your birthday</p>
+  </footer>
+
+  <!-- Persistent music -->
+  <audio id="bgMusic" preload="auto" loop>
+    <source src="assets/music/our-song.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

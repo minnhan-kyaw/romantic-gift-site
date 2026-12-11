@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A secret romantic birthday surprise.">
+  <!-- CUSTOMIZE: Replace [Her Name] in the title -->
+  <title>A Birthday Surprise for [Her Name]</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="index">
+  <!--
+    ==========================================================
+    CUSTOMIZATION QUICK GUIDE
+    ==========================================================
+    1) Replace [Her Name] throughout this file (and other HTML files).
+    2) Change the secret passcode and unlock link in js/app.js:
+         - CONFIG.SECRET_PASSCODE
+         - CONFIG.UNLOCK_KEY / CONFIG.UNLOCK_VALUE
+       Default unlock link: index.html?unlock=birthday2026
+    3) Add your photos to: assets/images/photo1.jpg ... photo4.jpg
+    4) Add your song to:   assets/music/our-song.mp3
+    5) Edit photo captions/stories in js/app.js (CONFIG.MEMORIES).
+    6) Edit the love letter text in letter.html.
+    ==========================================================
+  -->
+
+  <main>
+    <!-- LOCK / GATE SECTION (shown when not unlocked) -->
+    <section class="gate-wrap" id="gateSection" aria-labelledby="gateTitle">
+      <div class="gate-card">
+        <div class="gate-icon" aria-hidden="true">♡</div>
+        <p class="eyebrow" style="color:#D47A84; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; margin:0 0 0.75rem; font-size:0.82rem;">Private &amp; made with love</p>
+
+        <!-- CUSTOMIZE: Replace [Her Name] -->
+        <h1 id="gateTitle">A Secret Birthday Portal for <span data-her-name>[Her Name]</span></h1>
+        <p class="gate-subtitle">
+          This little corner of the internet was made just for you.
+          Enter the secret passcode to open your birthday surprise.
+        </p>
+
+        <form class="passcode-form" id="passcodeForm" novalidate>
+          <label class="passcode-label" for="passcodeInput">Secret passcode</label>
+          <div class="passcode-row">
+            <input
+              class="passcode-input"
+              id="passcodeInput"
+              type="password"
+              name="passcode"
+              autocomplete="off"
+              placeholder="Enter the secret passcode"
+              aria-describedby="gateMessage"
+              required
+            >
+            <button class="btn btn-primary" type="submit">Unlock</button>
+          </div>
+          <p class="form-message" id="gateMessage" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="gate-divider" aria-hidden="true"><span>for the one who set this up</span></div>
+
+        <!-- Discreet QR helper for you (the sender) -->
+        <button class="qr-trigger" id="openQrBtn" type="button">
+          View / Download Entry QR Code
+        </button>
+      </div>
+    </section>
+
+    <!-- WELCOME / HERO SECTION (shown after unlock) -->
+    <section class="welcome-hero" id="welcomeSection" aria-labelledby="welcomeTitle" hidden>
+      <div class="floating-hearts" aria-hidden="true">
+        <span style="left:8%; animation-duration:11s; animation-delay:0s;">♡</span>
+        <span style="left:18%; animation-duration:13s; animation-delay:2s;">❤</span>
+        <span style="left:32%; animation-duration:10s; animation-delay:1s;">♡</span>
+        <span style="left:48%; animation-duration:14s; animation-delay:3s;">❤</span>
+        <span style="left:62%; animation-duration:12s; animation-delay:0.5s;">♡</span>
+        <span style="left:76%; animation-duration:11.5s; animation-delay:2.5s;">❤</span>
+        <span style="left:88%; animation-duration:13.5s; animation-delay:1.5s;">♡</span>
+      </div>
+
+      <div class="welcome-card">
+        <p class="welcome-badge"><span aria-hidden="true">✦</span> A birthday journey made for you</p>
+
+        <!-- CUSTOMIZE: Replace [Her Name] -->
+        <h1 class="welcome-title" id="welcomeTitle">
+          Happy Birthday, <span class="name-highlight" data-her-name>[Her Name]</span>
+        </h1>
+
+        <!-- CUSTOMIZE: You can personalize this welcome message -->
+        <p class="welcome-message">
+          Today is all about celebrating you — your beautiful heart, your smile,
+          and every little moment that makes you so special to me. I made this
+          little surprise to hold a few memories, a letter, and one last wish
+          just for you.
+        </p>
+
+        <div class="welcome-actions">
+          <a class="btn btn-primary" href="memories.html">Start Your Birthday Journey &rarr;</a>
+        </div>
+
+        <p class="welcome-note">Turn your sound on when you're ready for our song. ♡</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- QR MODAL (for the person setting this up) -->
+  <div class="modal-overlay" id="qrModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div class="modal-panel">
+      <button class="modal-close" id="closeQrBtn" type="button" aria-label="Close QR code dialog">&times;</button>
+      <h3 id="qrModalTitle">Entry QR Code</h3>
+      <p>
+        Print or share this QR code. When she scans it, it will open this page
+        and unlock the surprise automatically.
+      </p>
+
+      <div class="qr-display">
+        <img id="qrImage" src="" alt="QR code for the birthday unlock link" width="280" height="280">
+      </div>
+
+      <p class="muted-note" style="margin-bottom:0.35rem;"><strong>Unlock link:</strong></p>
+      <div class="qr-url-box" id="qrUrlText"></div>
+
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="copyUnlockLinkBtn" type="button">Copy unlock link</button>
+        <a class="btn btn-secondary" id="downloadQrBtn" href="#" target="_blank" rel="noopener">Open QR image</a>
+      </div>
+
+      <p class="muted-note" style="margin-top:1rem; margin-bottom:0;">
+        Tip: The QR image is generated online when you open this modal. You can also
+        use the copied link with any QR generator you prefer.
+      </p>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

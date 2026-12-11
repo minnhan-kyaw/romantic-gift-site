@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A little gallery of our favorite memories.">
+  <!-- CUSTOMIZE: Replace [Her Name] -->
+  <title>Our Memories | For [Her Name]</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="memories">
+  <!--
+    CUSTOMIZE:
+    - Replace [Her Name] where needed.
+    - Replace each photo's src with your images in assets/images/ (photo1.jpg ... photo4.jpg).
+    - Update captions below and the longer stories in js/app.js (CONFIG.MEMORIES).
+  -->
+
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html" aria-label="Go to welcome page">
+        <span class="brand-mark" aria-hidden="true">❤</span>
+        <span>For <span data-her-name>[Her Name]</span></span>
+      </a>
+
+      <div class="nav-right">
+        <nav aria-label="Main navigation">
+          <ul class="nav-links">
+            <li><a href="index.html">Welcome</a></li>
+            <li><a href="memories.html" class="active" aria-current="page">4 Memories</a></li>
+            <li><a href="letter.html">Love Letter</a></li>
+            <li><a href="surprise.html">Birthday Surprise</a></li>
+          </ul>
+        </nav>
+
+        <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="Play our song">
+          <span class="music-icon" id="musicIcon" aria-hidden="true">♪</span>
+          <span id="musicLabel">Play Our Song</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main memories-layout">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">Chapter 1</span>
+        <h1>Four Little Memories</h1>
+        <p>
+          A few moments I never want to forget. Tap each photo to open the memory behind it.
+        </p>
+      </div>
+
+      <div class="polaroid-grid" aria-label="Photo memories gallery">
+
+        <!-- MEMORY 1 -->
+        <!-- CUSTOMIZE: Replace image file, alt text, and caption -->
+        <button class="polaroid-card" type="button" data-memory="photo1" aria-label="Open memory: Our first little adventure">
+          <div class="polaroid-inner">
+            <div class="polaroid-photo">
+              <img
+                src="assets/images/photo1.jpg"
+                alt="Memory 1: A favorite photo of us together"
+                loading="lazy"
+                onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#F7E7E9,#F1DADD)'; this.parentElement.style.minHeight='280px';"
+              >
+            </div>
+            <p class="polaroid-caption">Our first little adventure</p>
+            <span class="polaroid-hint">Click to read the memory</span>
+          </div>
+        </button>
+
+        <!-- MEMORY 2 -->
+        <!-- CUSTOMIZE: Replace image file, alt text, and caption -->
+        <button class="polaroid-card" type="button" data-memory="photo2" aria-label="Open memory: A smile I adore">
+          <div class="polaroid-inner">
+            <div class="polaroid-photo">
+              <img
+                src="assets/images/photo2.jpg"
+                alt="Memory 2: A beautiful smile I love"
+                loading="lazy"
+                onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#F7E7E9,#F1DADD)'; this.parentElement.style.minHeight='280px';"
+              >
+            </div>
+            <p class="polaroid-caption">A smile I adore</p>
+            <span class="polaroid-hint">Click to read the memory</span>
+          </div>
+        </button>
+
+        <!-- MEMORY 3 -->
+        <!-- CUSTOMIZE: Replace image file, alt text, and caption -->
+        <button class="polaroid-card" type="button" data-memory="photo3" aria-label="Open memory: A moment I keep close">
+          <div class="polaroid-inner">
+            <div class="polaroid-photo">
+              <img
+                src="assets/images/photo3.jpg"
+                alt="Memory 3: A special moment we shared"
+                loading="lazy"
+                onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#F7E7E9,#F1DADD)'; this.parentElement.style.minHeight='280px';"
+              >
+            </div>
+            <p class="polaroid-caption">A moment I keep close</p>
+            <span class="polaroid-hint">Click to read the memory</span>
+          </div>
+        </button>
+
+        <!-- MEMORY 4 -->
+        <!-- CUSTOMIZE: Replace image file, alt text, and caption -->
+        <button class="polaroid-card" type="button" data-memory="photo4" aria-label="Open memory: One of my favorite us moments">
+          <div class="polaroid-inner">
+            <div class="polaroid-photo">
+              <img
+                src="assets/images/photo4.jpg"
+                alt="Memory 4: One of my favorite moments with you"
+                loading="lazy"
+                onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg,#F7E7E9,#F1DADD)'; this.parentElement.style.minHeight='280px';"
+              >
+            </div>
+            <p class="polaroid-caption">One of my favorite "us" moments</p>
+            <span class="polaroid-hint">Click to read the memory</span>
+          </div>
+        </button>
+
+      </div>
+
+      <div class="center-actions">
+        <a class="btn btn-primary" href="letter.html">Read My Letter &rarr;</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="page-footer">
+    <p>Made with <span class="footer-heart" aria-hidden="true">❤</span> for your birthday</p>
+  </footer>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="modal-overlay" id="lightboxModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Memory photo viewer">
+    <div class="lightbox-panel">
+      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close memory">&times;</button>
+      <div class="lightbox-layout">
+        <div class="lightbox-media">
+          <img id="lightboxImage" src="" alt="">
+        </div>
+        <div class="lightbox-content">
+          <p class="lightbox-tag">A memory I treasure</p>
+          <h3 id="lightboxTitle">Memory title</h3>
+          <p id="lightboxStory">Memory story goes here.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Persistent music (keeps playing across pages via JS/sessionStorage) -->
+  <audio id="bgMusic" preload="auto" loop>
+    <source src="assets/music/our-song.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

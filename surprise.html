@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A birthday surprise with cake and wishes.">
+  <!-- CUSTOMIZE: Replace [Her Name] -->
+  <title>Birthday Surprise | For [Her Name]</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="surprise">
+  <!--
+    CUSTOMIZE:
+    - Replace [Her Name] throughout this page.
+    - Edit the final banner message and signature.
+  -->
+
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html" aria-label="Go to welcome page">
+        <span class="brand-mark" aria-hidden="true">❤</span>
+        <span>For <span data-her-name>[Her Name]</span></span>
+      </a>
+
+      <div class="nav-right">
+        <nav aria-label="Main navigation">
+          <ul class="nav-links">
+            <li><a href="index.html">Welcome</a></li>
+            <li><a href="memories.html">4 Memories</a></li>
+            <li><a href="letter.html">Love Letter</a></li>
+            <li><a href="surprise.html" class="active" aria-current="page">Birthday Surprise</a></li>
+          </ul>
+        </nav>
+
+        <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="Play our song">
+          <span class="music-icon" id="musicIcon" aria-hidden="true">♪</span>
+          <span id="musicLabel">Play Our Song</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      <div class="section-heading">
+        <span class="eyebrow">Chapter 3</span>
+        <h1>Make a Birthday Wish</h1>
+        <p>Close your eyes, make a wish, and blow out the candles when you're ready.</p>
+      </div>
+
+      <div class="surprise-scene">
+        <div class="cake-stage" id="cakeStage" role="button" tabindex="0" aria-label="Blow out the candles" aria-describedby="cakeHint">
+          <div class="cake-glow" aria-hidden="true"></div>
+
+          <div class="cake" aria-hidden="true">
+            <div class="cake-topper">Happy Birthday!</div>
+
+            <div class="candles">
+              <div class="candle">
+                <span class="flame"></span>
+                <span class="smoke"></span>
+              </div>
+              <div class="candle">
+                <span class="flame"></span>
+                <span class="smoke"></span>
+              </div>
+              <div class="candle">
+                <span class="flame"></span>
+                <span class="smoke"></span>
+              </div>
+              <div class="candle">
+                <span class="flame"></span>
+                <span class="smoke"></span>
+              </div>
+              <div class="candle">
+                <span class="flame"></span>
+                <span class="smoke"></span>
+              </div>
+            </div>
+
+            <div class="cake-layer cake-layer-top">
+              <div class="icing-drips">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="cake-layer cake-layer-mid">
+              <div class="cake-decor">
+                <span>❤</span><span>❤</span><span>❤</span><span>❤</span><span>❤</span>
+              </div>
+            </div>
+            <div class="cake-layer cake-layer-bottom">
+              <div class="cake-decor">
+                <span>✦</span><span>❤</span><span>✦</span><span>❤</span><span>✦</span>
+              </div>
+            </div>
+            <div class="cake-plate"></div>
+          </div>
+        </div>
+
+        <p class="muted-note" id="cakeHint">You can click the cake or use the button below.</p>
+
+        <div class="surprise-actions">
+          <button class="btn btn-primary blow-btn" id="blowCandlesBtn" type="button">
+            Make a Wish &amp; Blow Candles
+          </button>
+        </div>
+
+        <!-- Final banner revealed after blowing candles -->
+        <div class="final-banner" id="finalBanner" aria-live="polite">
+          <span class="banner-kicker">A wish for you</span>
+          <!-- CUSTOMIZE: Replace [Her Name] -->
+          <h2>Happy Birthday, <span data-her-name>[Her Name]</span>! 🎉</h2>
+          <!-- CUSTOMIZE: Final message -->
+          <p>
+            May this year bring you endless reasons to smile, dreams that come true,
+            and all the love your beautiful heart can hold. I’m so lucky to celebrate you.
+          </p>
+          <p>
+            Thank you for being you. Today, tomorrow, and always — you are so loved.
+          </p>
+          <!-- CUSTOMIZE: Signature -->
+          <p class="final-signature">With all my love, [Your Name]</p>
+        </div>
+
+        <div class="center-actions">
+          <a class="btn btn-secondary" href="index.html">Back to the Beginning</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="page-footer">
+    <p>Made with <span class="footer-heart" aria-hidden="true">❤</span> for your birthday</p>
+  </footer>
+
+  <!-- Persistent music -->
+  <audio id="bgMusic" preload="auto" loop>
+    <source src="assets/music/our-song.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
